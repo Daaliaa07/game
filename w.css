@@ -1,0 +1,585 @@
+:root {
+    --panel: #f7f9fc8b;
+    --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/*=============== Reset & Base ===============*/
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    background: linear-gradient(#7ec0ff, #2a94ff);
+    overflow: hidden;
+}
+
+#gameWrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--panel);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*=============== شاشة البداية ===============*/
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('a1.jpg') center/cover no-repeat;
+    animation: bgPulseSelect 3s ease-in-out infinite alternate;
+    filter: brightness(1) contrast(1.2);
+    z-index: 9999;
+}
+
+@keyframes bgPulseSelect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#startScreen h1 {
+    font-size: 48px;
+    color: white;
+    text-shadow: 0 0 20px black;
+    margin-bottom: 40px;
+}
+
+
+/* Buttons Container شاشة البداية */
+
+#startScreen .buttonsContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    /* معدل لتناسق */
+    flex-wrap: nowrap;
+}
+
+#playBtn,
+#viewScoresBtn {
+    min-width: 200px;
+    padding: 18px 50px;
+    font-size: 24px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#playBtn {
+    background: linear-gradient(135deg, #ff006a, #ff4dd2);
+    color: white;
+    box-shadow: 0 0 30px #ff008c;
+}
+
+#playBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 45px #ff00b3;
+}
+
+#viewScoresBtn {
+    background: linear-gradient(135deg, #00cc66, #009933);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 255, 140, 0.6);
+}
+
+#viewScoresBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(0, 255, 140, 0.8);
+}
+
+
+/*=============== Header داخل اللعب ===============*/
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 40px;
+    gap: 0px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+h1,
+h2 {
+    margin: 0;
+    text-align: center;
+}
+
+h1 {
+    color: #ff0077;
+    text-shadow: 0 0 10px #ff3fa8;
+}
+
+h2 {
+    color: #4000ff;
+    text-shadow: 0 0 10px #00ffc8;
+}
+
+
+/*=============== Controls داخل اللعب ===============*/
+
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #ee00ff;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    min-width: 120px;
+}
+
+.playerName {
+    font-size: 16px;
+    color: #fff;
+    text-shadow: 1px 1px 3px black;
+}
+
+
+/*=============== زر إعادة التشغيل ===============*/
+
+#restartBtn {
+    background: linear-gradient(135deg, #ff006a, #ff4dd2);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 0, 140, 0.6);
+    transition: 0.3s ease;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+#restartBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 0, 140, 0.8);
+}
+
+button {
+    background: #d54466;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+
+/*=============== Canvas ===============*/
+
+canvas {
+    flex: 1;
+    width: 100%;
+    background: linear-gradient(#b3e0ff, #9fd1ff);
+    border-radius: 6px;
+    box-shadow: inset 0 -6px 24px rgba(0, 0, 0, 0.06);
+    display: block;
+    margin: 0;
+}
+
+
+/*=============== شاشة اختيار عدد اللاعبين ===============*/
+
+#playerSelectScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: url('a1.jpg') center/cover no-repeat;
+    animation: bgPulseSelect 3s ease-in-out infinite alternate;
+    filter: brightness(1) contrast(1.2);
+    z-index: 20;
+}
+
+#playerSelectScreen h2 {
+    font-size: 48px;
+    color: #fbff00;
+    text-shadow: 0 0 10px #593fff;
+    margin-bottom: 40px;
+}
+
+#playerSelectScreen .buttonChoicesContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+
+.buttonChoice {
+    background: linear-gradient(135deg, #fbff00, #fe0188);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(255, 0, 140, 0.6);
+    transition: transform 0.3s ease;
+    min-width: 150px;
+}
+
+.buttonChoice:hover {
+    transform: scale(1.1);
+}
+
+
+/*=============== شاشة اختيار الشخصية ===============*/
+
+#charSelectScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: rgb(255, 254, 254) url('a.png') center/cover no-repeat;
+    z-index: 30;
+}
+
+#charSelectScreen .charGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+
+.charOption {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    background-size: cover;
+    background-position: center;
+    border: 4px solid transparent;
+}
+
+.charOption:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px #fff;
+}
+
+.charOption.selected {
+    animation: pickPulse 0.4s ease-out;
+}
+
+.charBox.gumball .charOption {
+    border-color: #0099ff;
+}
+
+.charBox.darwin .charOption {
+    border-color: #ff7b00;
+}
+
+.charBox.anais .charOption {
+    border-color: #ff00d4;
+}
+
+.charBox.nicole .charOption {
+    border-color: #0066ff;
+}
+
+@keyframes pickPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0px transparent;
+    }
+    50% {
+        transform: scale(1.3);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0px transparent;
+    }
+}
+
+
+/*=============== شاشة الإيقاف ===============*/
+
+#pauseScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    z-index: 50;
+}
+
+#pauseScreen h1 {
+    font-size: 60px;
+    color: #ffcc00;
+    margin-bottom: 30px;
+}
+
+#pauseScreen button {
+    background: linear-gradient(135deg, #00cc66, #009933);
+    padding: 15px 40px;
+    font-size: 24px;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+#pauseScreen #restartFromPauseBtn {
+    background: linear-gradient(135deg, #ff9900, #ff6600);
+}
+
+#pauseScreen #mainMenuBtn {
+    background: linear-gradient(135deg, #6666ff, #3333cc);
+}
+
+
+/*=============== شاشة السكورات ===============*/
+
+#scoresScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#scoresScreen h1 {
+    font-size: 48px;
+    color: #00ffcc;
+    text-shadow: 0 0 20px #00ffcc;
+    margin-bottom: 30px;
+}
+
+#scoresContainer {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 30px;
+}
+
+.scoreItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.scoreItem:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(10px);
+}
+
+.scoreRank {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffcc00;
+    min-width: 40px;
+}
+
+.scoreDetails {
+    flex: 1;
+    text-align: right;
+    padding: 0 20px;
+}
+
+.scorePlayer {
+    font-weight: bold;
+    color: #00ffcc;
+}
+
+.scoreValue {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff6b6b;
+    min-width: 80px;
+    text-align: left;
+}
+
+.scoreDate {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+#scoresScreen button {
+    margin: 10px;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#scoresScreen button:hover {
+    transform: scale(1.05);
+}
+
+#clearScoresBtn {
+    background: linear-gradient(135deg, #ff0000, #ff5555);
+    color: white;
+}
+
+#backFromScoresBtn {
+    background: linear-gradient(135deg, #6666ff, #3333cc);
+    color: white;
+}
+
+#scoresScreen .scoresButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+
+
+/*=============== شاشة نهاية اللعبة ===============*/
+
+#gameOverScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    z-index: 40;
+    text-align: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#gameOverScreen.show {
+    display: flex;
+    opacity: 1;
+}
+
+#gameOverScreen h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #ff5555;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+#gameOverScreen button {
+    background: #009dff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+#gameOverScreen button:hover {
+    background: #2a8cd6;
+    transform: scale(1.05);
+}
+
+#gameOverScreen .gameOverButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+
+
+/*=============== Media Queries للشاشات الصغيرة ===============*/
+
+@media (max-width: 768px) {
+    #startScreen .buttonsContainer,
+    #playerSelectScreen .buttonChoicesContainer,
+    #pauseScreen .pauseButtons,
+    #scoresScreen .scoresButtons,
+    #gameOverScreen .gameOverButtons {
+        flex-direction: column;
+        gap: 13px;
+    }
+    #playBtn,
+    #viewScoresBtn,
+    .buttonChoice {
+        width: 80%;
+        min-width: unset;
+    }
+}
+
+@media (max-height: 600px) {
+    #startScreen h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    #playBtn {
+        padding: 12px 30px;
+        font-size: 20px;
+    }
+}
